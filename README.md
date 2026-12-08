@@ -55,6 +55,8 @@ python -I -S -B hooks/context_hook.py --root path/to/your/workspace --search key
 
 See **[docs/quickstart.md](docs/quickstart.md)** for full Codex CLI, Claude Code, and Antigravity setup instructions.
 
+> **Practical Tip — Nudge the Model When It Forgets**: Rules reduce drift, but LLMs still frequently forget to auto-trigger `independent-reviewer` (or skills like `baseline-protection` / `research-agent`), especially right after proposing a plan, after completing a task, or late in a long session. Whenever a model presents a non-trivial plan or declares a task "done" without running an independent review, **explicitly ask it yourself** (e.g., *"Call `independent-reviewer` to review this plan/implementation against the original goal before we proceed"*). See [Step 5 in `docs/quickstart.md`](docs/quickstart.md#step-5-daily-usage-tips--when-the-model-forgets-to-self-trigger) for more one-line nudges.
+
 ---
 
 ## Honest Compatibility Matrix

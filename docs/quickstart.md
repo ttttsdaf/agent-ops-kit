@@ -78,3 +78,19 @@ Run offline health checks anytime (optionally pointing to upstream `security_gat
 python -X utf8 -B scripts/maintain.py
 python -X utf8 -B scripts/maintain.py --security-gate path/to/agent-research-harness/tools/security_gate.py --with-tests
 ```
+
+---
+
+## Step 5: Daily Usage Tips — When the Model Forgets to Self-Trigger
+
+Even with well-structured rules in `AGENTS.md` / `CLAUDE.md`, **LLMs still suffer from compliance failure**—especially in long sessions or right after finishing a big edit. Treat the rules as a baseline, and manually nudge the model whenever it skips a key safeguard:
+
+| Moment | What Models Commonly Forget | Quick One-Line Nudge (EN / 中文) |
+| :--- | :--- | :--- |
+| **After proposing a non-trivial plan or architecture** | Jumps straight to coding without challenging assumptions or checking simpler alternatives | *"Call `independent-reviewer` to review this plan and its premises before writing code."*<br/>*"动工前先调用 `independent-reviewer` 审查这个方案和核心前提。"* |
+| **After declaring a task "done"** | Stops at unit tests / syntax checks without clean-context review or real entry-point validation | *"Call `independent-reviewer` to audit the full diff and verify from the real entry point."*<br/>*"调用 `independent-reviewer` 审查全部改动，并从真实入口复验，不要只看单测。"* |
+| **Before changing core rules, hooks, or host configs** | Edits live configs directly without recording a baseline or rollback command | *"Follow `baseline-protection` first: confirm baseline, isolation, and rollback path."*<br/>*"先按 `baseline-protection` 确认基线、影响面和回滚路径再改。"* |
+| **Before building a non-trivial feature from scratch** | Reinvents an existing library or skips checking mature open-source options | *"Use `research-agent` / `web-researcher` to compare 2–3 mature solutions before building."*<br/>*"先派 `web-researcher` 对比 2–3 个成熟方案，再决定要不要自研。"* |
+| **Stuck in a 2–3 round debugging loop** | Keeps tweaking the same broken hypothesis in a polluted context | *"Stop patching—re-check the raw error and premises, or restart in a clean session with a compact handoff."*<br/>*"停止微调原猜想，逐字重核原始报错和前提，或带紧凑交接新开干净会话。"* |
+| **Wrapping up a multi-step project** | Leaves `README.md` / `STATUS.md` stale or forgets offline baseline checks | *"Run `scripts/maintain.py` and update `STATUS.md` with verified results and rejected approaches."*<br/>*"跑一遍 `scripts/maintain.py`，并把实测结果和否决路线同步回 `STATUS.md`。"* |
+
