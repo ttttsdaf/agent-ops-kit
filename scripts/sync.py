@@ -405,20 +405,34 @@ def restricted_base(base: Path) -> None:
                 f"State/backup directory does not have protected user-only ACLs: {base}. "
                 "Let sync.py create a fresh --state-dir or restrict its ACL to current user + SYSTEM."
             ) from exc
-        if set(principals) != {user_sid(), "S-1-5-18"}:
-            raise ValueError(f"Backup directory grants access to unexpected principals: {base}")
+        allowed = {user_sid(), "S-1-5-18"}
+        if set(principals) != allowed:
+            raise ValueError(
+                f"Backup directory grants access to unexpected principals ({sorted(set(principals))}): {base}"
+            )
         return
     base.mkdir(parents=True, exist_ok=True)
     sid = user_sid()
     subprocess.run(
         [
-            "icacls.exe",
-            str(base),
-            "/inheritance:r",
-            "/grant:r",
-            f"*{sid}:(OI)(CI)F",
-            "*S-1-5-18:(OI)(CI)F",
+            "powershell.exe",
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "$ErrorActionPreference='Stop'; "
+            "$acl = New-Object System.Security.AccessControl.DirectorySecurity; "
+            "$acl.SetAccessRuleProtection($true, $false); "
+            "$inherit = [System.Security.AccessControl.InheritanceFlags]'ContainerInherit,ObjectInherit'; "
+            "$prop = [System.Security.AccessControl.PropagationFlags]::None; "
+            "$rights = [System.Security.AccessControl.FileSystemRights]::FullControl; "
+            "$allow = [System.Security.AccessControl.AccessControlType]::Allow; "
+            "foreach ($s in @($env:AGENT_OPS_SID, 'S-1-5-18')) { "
+            "  $id = New-Object System.Security.Principal.SecurityIdentifier($s); "
+            "  $acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule($id, $rights, $inherit, $prop, $allow))); "
+            "}; "
+            "[System.IO.Directory]::SetAccessControl($env:AGENT_OPS_BACKUPS, $acl)",
         ],
+        env=dict(os.environ, AGENT_OPS_BACKUPS=str(base), AGENT_OPS_SID=sid),
         check=True,
         stdout=subprocess.DEVNULL,
     )
