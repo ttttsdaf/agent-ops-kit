@@ -47,7 +47,11 @@ python -I -S -B hooks/context_hook.py --root path/to/your/workspace --search 关
 
 完整安装、三宿主接入与回滚步骤见 [docs/quickstart.md](docs/quickstart.md)。
 
-> **实用提示——模型忘了触发审查或技能时，直接开口提醒**：常驻规则能明显减少跑偏，但模型仍经常在**给出方案后、完成交付后或长对话后半段**忘记自动调用 `independent-reviewer`（或 `baseline-protection`、`research-agent` 等按需技能）。遇到重要方案或任务收尾没触发审查时，直接补一句即可（例如：“**先调用 `independent-reviewer` 审查一下这个方案/改动，再继续**”）。更多常用提醒句式见 [docs/quickstart.md 第 5 步](docs/quickstart.md#step-5-daily-usage-tips--when-the-model-forgets-to-self-trigger)。
+> **实用提示——模型忘了触发审查或技能时，直接开口提醒**：常驻规则能明显减少跑偏，但模型仍经常在**给出方案后、完成交付后或长对话后半段**忘记自动调用 `independent-reviewer`（或 `baseline-protection`、`research-agent` 等按需技能）。遇到重要方案或任务收尾没触发审查时，直接复制下面这句发给它即可（更多可直接复制的提醒模板见 [docs/quickstart.md 第 5 步](docs/quickstart.md#step-5-daily-usage-tips--when-the-model-forgets-to-self-trigger)）：
+
+```text
+先调用 independent-reviewer 对照原始目标审查一下这个方案/改动，再继续。
+```
 
 ---
 
