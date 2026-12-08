@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.DISABLED
+.DS_Store
+Thumbs.db
+tmp-home/
+tmp-state/
+tmp-sandbox-*/

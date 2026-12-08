@@ -1,0 +1,5 @@
+interface:
+  display_name: "Independent Review"
+  short_description: "Read-only artifact review in a clean session (manual invocation)"
+policy:
+  allow_implicit_invocation: false

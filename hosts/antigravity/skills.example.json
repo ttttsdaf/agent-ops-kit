@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "path": "agent-ops-kit/skills",
+      "include_only": [
+        "^baseline-protection$",
+        "^project-reuse-closeout$",
+        "^research-agent$",
+        "^prompt-craft-core$",
+        "^independent-review$"
+      ]
+    }
+  ]
+}

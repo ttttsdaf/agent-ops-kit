@@ -1,0 +1,19 @@
+{
+  "description": "Zero-bloat workspace project navigator (replace paths with your local Python 3.12+ and workspace root)",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -S -B /path/to/agent-ops-kit/hooks/context_hook.py --root /path/to/your/workspace",
+            "commandWindows": "C:/Path/To/Python312/python.exe -I -S -B C:/Path/To/agent-ops-kit/hooks/context_hook.py --root C:/Path/To/Your/Workspace",
+            "timeout": 5,
+            "statusMessage": "Load workspace project navigator",
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ]
+  }
+}

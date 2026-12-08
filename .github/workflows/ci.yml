@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  windows-test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run stdlib unit & failure-recovery tests
+        shell: pwsh
+        run: python -X utf8 -B -m unittest discover -s tests -v
+
+      - name: Run L0 baseline & Markdown link check
+        shell: pwsh
+        run: python -X utf8 -B scripts/check_baseline.py --repo .
+
+      - name: Run read-only maintenance check in isolated home
+        shell: pwsh
+        run: |
+          $tmpHome = Join-Path $env:RUNNER_TEMP "aok-ci-home"
+          New-Item -ItemType Directory -Path $tmpHome -Force | Out-Null
+          python -X utf8 -B scripts/maintain.py --home $tmpHome --with-tests
+
+      - name: Run Ruff static lint
+        uses: astral-sh/ruff-action@v3
+        with:
+          args: check --select S110,BLE001,E722,B011,B012,B015,F401,F631,F841,F901,PLE2502,PLW0129 scripts hooks tests

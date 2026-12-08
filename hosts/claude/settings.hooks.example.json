@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -S -B C:/Path/To/agent-ops-kit/hooks/context_hook.py --root C:/Path/To/Your/Workspace"
+          }
+        ]
+      }
+    ]
+  }
+}
